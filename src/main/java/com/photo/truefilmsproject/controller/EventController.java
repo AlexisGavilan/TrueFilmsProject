@@ -2,6 +2,7 @@ package com.photo.truefilmsproject.controller;
 
 import com.photo.truefilmsproject.dto.EventRequest;
 import com.photo.truefilmsproject.dto.EventResponse;
+import com.photo.truefilmsproject.dto.ReorderEventsRequest;
 import com.photo.truefilmsproject.service.EventService;
 import jakarta.validation.Valid;
 import org.springframework.core.io.Resource;
@@ -73,6 +74,12 @@ public class EventController {
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteEvent(@PathVariable Long id) {
         eventService.deleteEvent(id);
+        return ResponseEntity.noContent().build();
+    }
+
+    @PutMapping("/reorder")
+    public ResponseEntity<Void> reorderEvents(@Valid @RequestBody ReorderEventsRequest request) {
+        eventService.reorderEvents(request.eventIds());
         return ResponseEntity.noContent().build();
     }
 }

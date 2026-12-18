@@ -1,9 +1,6 @@
 package com.photo.truefilmsproject.controller;
 
-import com.photo.truefilmsproject.dto.DiskSpaceResponse;
-import com.photo.truefilmsproject.dto.EventRequest;
-import com.photo.truefilmsproject.dto.EventResponse;
-import com.photo.truefilmsproject.dto.UpdateAccessCodeRequest;
+import com.photo.truefilmsproject.dto.*;
 import com.photo.truefilmsproject.service.EventService;
 import com.photo.truefilmsproject.service.FileStorageService;
 import jakarta.validation.Valid;
@@ -82,5 +79,13 @@ public class AdminEventController {
     @GetMapping("/test-ping")
     public ResponseEntity<String> testPing() {
         return ResponseEntity.ok("¡El AdminEventController está vivo en Docker!");
+    }
+
+
+    // PUT /api/admin/events/reorder -> Guardar el nuevo orden de los eventos
+    @PutMapping("/reorder")
+    public ResponseEntity<Void> reorderEvents(@Valid @RequestBody ReorderEventsRequest request) {
+        eventService.reorderEvents(request.eventIds());
+        return ResponseEntity.noContent().build();
     }
 }

@@ -15,5 +15,7 @@ public interface EventRepository extends JpaRepository<Event, Long> {
 
     // NUEVO: Buscar eventos caducados antes de la fecha actual (HU-4.2)
     List<Event> findByExpiresAtBefore(LocalDateTime dateTime);
+
+    List<Event> findAllByOrderBySortOrderAscIdDesc();
 }
 

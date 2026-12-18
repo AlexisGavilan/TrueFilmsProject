@@ -8,6 +8,7 @@ import com.photo.truefilmsproject.exception.ResourceNotFoundException;
 import com.photo.truefilmsproject.repository.EventRepository;
 import org.springframework.core.io.Resource;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.time.LocalDateTime;
@@ -26,7 +27,7 @@ public class EventService {
     }
 
     public List<EventResponse> getAllEvents() {
-        return eventRepository.findAll().stream()
+        return eventRepository.findAllByOrderBySortOrderAscIdDesc().stream()
                 .map(this::mapToResponse)
                 .toList();
     }
@@ -120,5 +121,16 @@ public class EventService {
         Event updatedEvent = eventRepository.save(event);
 
         return mapToResponse(updatedEvent);
+    }
+
+    @Transactional
+    public void reorderEvents(List<Long> eventIds) {
+        for (int i = 0; i < eventIds.size(); i++) {
+            Long eventId = eventIds.get(i);
+            Event event = eventRepository.findById(eventId)
+                    .orElseThrow(() -> new RuntimeException("Evento no encontrado con id: " + eventId));
+            event.setSortOrder(i);
+            eventRepository.save(event);
+        }
     }
 }
