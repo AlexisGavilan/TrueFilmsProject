@@ -24,16 +24,7 @@ public class AboutMeProfile {
     private String description = "";
 
     @Column(nullable = false)
-    private String galleryImage1Url = "";
-
-    @Column(nullable = false)
-    private String galleryImage2Url = "";
-
-    @Column(nullable = false)
-    private String galleryImage3Url = "";
-
-    @Column(nullable = false)
-    private String galleryImage4Url = "";
+    private String profileImageUrl = "";
 
     @Column(nullable = false)
     private LocalDateTime updatedAt;
@@ -61,17 +52,8 @@ public class AboutMeProfile {
     public String getDescription() { return description; }
     public void setDescription(String description) { this.description = description; }
 
-    public String getGalleryImage1Url() { return galleryImage1Url; }
-    public void setGalleryImage1Url(String galleryImage1Url) { this.galleryImage1Url = galleryImage1Url; }
-
-    public String getGalleryImage2Url() { return galleryImage2Url; }
-    public void setGalleryImage2Url(String galleryImage2Url) { this.galleryImage2Url = galleryImage2Url; }
-
-    public String getGalleryImage3Url() { return galleryImage3Url; }
-    public void setGalleryImage3Url(String galleryImage3Url) { this.galleryImage3Url = galleryImage3Url; }
-
-    public String getGalleryImage4Url() { return galleryImage4Url; }
-    public void setGalleryImage4Url(String galleryImage4Url) { this.galleryImage4Url = galleryImage4Url; }
+    public String getProfileImageUrl() { return profileImageUrl; }
+    public void setProfileImageUrl(String profileImageUrl) { this.profileImageUrl = profileImageUrl; }
 
     public LocalDateTime getUpdatedAt() { return updatedAt; }
 }

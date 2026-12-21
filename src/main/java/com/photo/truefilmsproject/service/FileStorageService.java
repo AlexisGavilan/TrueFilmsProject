@@ -238,7 +238,7 @@ public class FileStorageService {
             if (contentType != null && !contentType.startsWith("image/")) {
                 throw new IllegalArgumentException("El archivo debe ser una imagen válida.");
             }
-            if (!List.of("hero", "gallery-1", "gallery-2", "gallery-3", "gallery-4").contains(slot)) {
+            if (!List.of("hero", "profile", "gallery-1", "gallery-2", "gallery-3", "gallery-4").contains(slot)) {
                 throw new IllegalArgumentException("Slot de imagen no válido: " + slot);
             }
 
@@ -271,6 +271,9 @@ public class FileStorageService {
 
     public Resource loadAboutMeImage(String slot) {
         try {
+            if (!List.of("hero", "profile", "gallery-1", "gallery-2", "gallery-3", "gallery-4").contains(slot)) {
+                return null;
+            }
             Path slotDir = rootLocation.resolve("about-me/" + slot).normalize();
             if (!Files.exists(slotDir) || !Files.isDirectory(slotDir)) {
                 return null;
